@@ -1,3 +1,25 @@
+# 영화 추천 챗봇 (진행 중)
+
+MovieLens 평점으로 학습한 ALS 추천 모델을 FastAPI로 서비스하고, Streamlit 화면에서 좋아하는 영화를 고르면 추천해 주는 프로젝트.
+
+## 실행 방법
+
+사전 준비: MySQL 실행, `.env` 작성, `uv sync`, 테이블 생성(`uv run alembic upgrade head`), 데이터 적재(`uv run python -m movierec.load`), 분할(`uv run python -m movierec.split`)
+
+터미널 1: 추천 API (http://127.0.0.1:8000/docs)
+
+```bash
+uv run uvicorn movierec.api:app --reload
+```
+
+터미널 2: 데모 화면 (http://localhost:8501)
+
+```bash
+uv run streamlit run app/streamlit_app.py
+```
+
+
+
 ## 기준선 결과 (ml-latest-small, 사용자별 시간순 분할)
 
 | 모델 | Recall@10 (검증) | NDCG@10 (검증) | 커버리지 (검증) | Recall@10 (테스트) | NDCG@10 (테스트) |
